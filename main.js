@@ -12,43 +12,43 @@ const menuData = [
         id: 1,
         name: '香辣鸡腿堡',
         price: 28.00,
-        image: 'https://picsum.photos/seed/food-burger-spicy/400/300.jpg',
-        fallbackImage: 'https://loremflickr.com/400/300/hamburger,fast-food'
+        image: 'https://loremflickr.com/400/300/spicy,chicken,burger?lock=1',
+        fallbackImage: 'https://picsum.photos/seed/spicy-chicken-burger/400/300.jpg'
     },
     {
         id: 2,
         name: '经典牛肉汉堡',
         price: 32.00,
-        image: 'https://picsum.photos/seed/food-burger-beef/400/300.jpg',
-        fallbackImage: 'https://loremflickr.com/400/300/beef-burger,cheeseburger'
+        image: 'https://loremflickr.com/400/300/beef,hamburger,cheeseburger?lock=2',
+        fallbackImage: 'https://picsum.photos/seed/beef-hamburger/400/300.jpg'
     },
     {
         id: 3,
         name: '芝士薯条',
         price: 18.00,
-        image: 'https://picsum.photos/seed/food-fries/400/300.jpg',
-        fallbackImage: 'https://loremflickr.com/400/300/french-fries,potato'
+        image: 'https://loremflickr.com/400/300/french,fries,cheese,potato?lock=3',
+        fallbackImage: 'https://picsum.photos/seed/french-fries/400/300.jpg'
     },
     {
         id: 4,
         name: '冰爽可乐',
         price: 8.00,
-        image: 'https://picsum.photos/seed/food-drink/400/300.jpg',
-        fallbackImage: 'https://loremflickr.com/400/300/cold-drink,cola'
+        image: 'https://loremflickr.com/400/300/cola,drink,ice,cold?lock=4',
+        fallbackImage: 'https://picsum.photos/seed/cola-drink/400/300.jpg'
     },
     {
         id: 5,
         name: '奥尔良烤翅',
         price: 22.00,
-        image: 'https://picsum.photos/seed/food-wings/400/300.jpg',
-        fallbackImage: 'https://loremflickr.com/400/300/chicken-wings,grilled'
+        image: 'https://loremflickr.com/400/300/chicken,wings,grilled,bbq?lock=5',
+        fallbackImage: 'https://picsum.photos/seed/chicken-wings/400/300.jpg'
     },
     {
         id: 6,
         name: '巧克力圣代',
         price: 15.00,
-        image: 'https://picsum.photos/seed/food-icecream/400/300.jpg',
-        fallbackImage: 'https://loremflickr.com/400/300/ice-cream,sundae'
+        image: 'https://loremflickr.com/400/300/ice,cream,chocolate,sundae,dessert?lock=6',
+        fallbackImage: 'https://picsum.photos/seed/ice-cream-sundae/400/300.jpg'
     }
 ];
 
