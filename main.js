@@ -1,39 +1,54 @@
+const fallbackConfig = {
+    1: { emoji: '🍔', color: '#ff6b6b', bgColor: '#fff0f0' },
+    2: { emoji: '🍔', color: '#4ecdc4', bgColor: '#f0fffd' },
+    3: { emoji: '🍟', color: '#ffd93d', bgColor: '#fffef0' },
+    4: { emoji: '🥤', color: '#6bcb77', bgColor: '#f0fff4' },
+    5: { emoji: '🍗', color: '#ff9f43', bgColor: '#fff8f0' },
+    6: { emoji: '🍦', color: '#a29bfe', bgColor: '#f5f0ff' }
+};
+
 const menuData = [
     {
         id: 1,
         name: '香辣鸡腿堡',
         price: 28.00,
-        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=delicious%20spicy%20chicken%20burger%20with%20fresh%20lettuce%20and%20tomatoes%20on%20a%20plate%20food%20photography&image_size=square_hd'
+        image: 'https://picsum.photos/seed/food-burger-spicy/400/300.jpg',
+        fallbackImage: 'https://loremflickr.com/400/300/hamburger,fast-food'
     },
     {
         id: 2,
         name: '经典牛肉汉堡',
         price: 32.00,
-        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=juicy%20beef%20hamburger%20with%20cheese%20lettuce%20and%20sauce%20on%20wooden%20table%20food%20photography&image_size=square_hd'
+        image: 'https://picsum.photos/seed/food-burger-beef/400/300.jpg',
+        fallbackImage: 'https://loremflickr.com/400/300/beef-burger,cheeseburger'
     },
     {
         id: 3,
         name: '芝士薯条',
         price: 18.00,
-        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=crispy%20french%20fries%20with%20melted%20cheese%20sauce%20on%20white%20plate%20food%20photography&image_size=square_hd'
+        image: 'https://picsum.photos/seed/food-fries/400/300.jpg',
+        fallbackImage: 'https://loremflickr.com/400/300/french-fries,potato'
     },
     {
         id: 4,
         name: '冰爽可乐',
         price: 8.00,
-        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=glass%20of%20iced%20cola%20with%20ice%20cubes%20and%20lemon%20slice%20refreshing%20drink%20photography&image_size=square_hd'
+        image: 'https://picsum.photos/seed/food-drink/400/300.jpg',
+        fallbackImage: 'https://loremflickr.com/400/300/cold-drink,cola'
     },
     {
         id: 5,
         name: '奥尔良烤翅',
         price: 22.00,
-        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=grilled%20chicken%20wings%20with%20spicy%20orleans%20sauce%20golden%20brown%20on%20plate%20food%20photography&image_size=square_hd'
+        image: 'https://picsum.photos/seed/food-wings/400/300.jpg',
+        fallbackImage: 'https://loremflickr.com/400/300/chicken-wings,grilled'
     },
     {
         id: 6,
         name: '巧克力圣代',
         price: 15.00,
-        image: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chocolate%20sundae%20ice%20cream%20with%20chocolate%20syrup%20and%20whipped%20cream%20dessert%20photography&image_size=square_hd'
+        image: 'https://picsum.photos/seed/food-icecream/400/300.jpg',
+        fallbackImage: 'https://loremflickr.com/400/300/ice-cream,sundae'
     }
 ];
 
@@ -54,10 +69,48 @@ function init() {
     bindEvents();
 }
 
+function handleImageError(imgElement) {
+    const itemId = parseInt(imgElement.dataset.itemId);
+    const fallbackImage = imgElement.dataset.fallbackImage;
+    
+    if (fallbackImage && !imgElement.dataset.fallbackTried) {
+        imgElement.dataset.fallbackTried = 'true';
+        imgElement.src = fallbackImage;
+    } else {
+        const config = fallbackConfig[itemId] || { emoji: '🍽️', color: '#666', bgColor: '#f5f5f5' };
+        const parent = imgElement.parentElement;
+        const placeholder = document.createElement('div');
+        placeholder.className = imgElement.className + ' img-placeholder';
+        placeholder.style.backgroundColor = config.bgColor;
+        placeholder.innerHTML = `
+            <span class="placeholder-emoji" style="color: ${config.color}">${config.emoji}</span>
+            <span class="placeholder-text">${imgElement.alt}</span>
+        `;
+        parent.replaceChild(placeholder, imgElement);
+    }
+}
+
+function setupImageErrorHandlers(container) {
+    const images = container.querySelectorAll('img[data-item-id]');
+    images.forEach(img => {
+        if (img.complete) {
+            if (img.naturalWidth === 0) {
+                handleImageError(img);
+            }
+        } else {
+            img.addEventListener('error', () => handleImageError(img));
+        }
+    });
+}
+
 function renderMenu() {
     menuListEl.innerHTML = menuData.map(item => `
         <div class="menu-card" data-id="${item.id}">
-            <img src="${item.image}" alt="${item.name}" class="menu-card-img">
+            <img src="${item.image}" 
+                 alt="${item.name}" 
+                 class="menu-card-img"
+                 data-item-id="${item.id}"
+                 data-fallback-image="${item.fallbackImage || ''}">
             <div class="menu-card-content">
                 <div class="menu-card-name">${item.name}</div>
                 <div class="menu-card-footer">
@@ -67,6 +120,8 @@ function renderMenu() {
             </div>
         </div>
     `).join('');
+    
+    setupImageErrorHandlers(menuListEl);
 }
 
 function bindEvents() {
@@ -159,9 +214,16 @@ function renderCartItems() {
         return;
     }
 
-    cartItemsEl.innerHTML = cart.map(item => `
+    cartItemsEl.innerHTML = cart.map(item => {
+        const menuItem = menuData.find(m => m.id === item.id);
+        const fallbackImage = menuItem ? menuItem.fallbackImage : '';
+        return `
         <div class="cart-item" data-id="${item.id}">
-            <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+            <img src="${item.image}" 
+                 alt="${item.name}" 
+                 class="cart-item-img"
+                 data-item-id="${item.id}"
+                 data-fallback-image="${fallbackImage || ''}">
             <div class="cart-item-info">
                 <div class="cart-item-name">${item.name}</div>
                 <div class="cart-item-bottom">
@@ -174,7 +236,9 @@ function renderCartItems() {
                 </div>
             </div>
         </div>
-    `).join('');
+    `}).join('');
+    
+    setupImageErrorHandlers(cartItemsEl);
 }
 
 function updateCartUI() {
