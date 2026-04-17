@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线点单</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>美食餐厅</h1>
+        <button id="cart-btn" class="cart-btn">
+            <span>🛒</span>
+            <span id="cart-count" class="cart-count">0</span>
+        </button>
+    </header>
+
+    <main class="menu-container">
+        <div id="menu-list" class="menu-list">
+        </div>
+    </main>
+
+    <div id="cart-modal" class="cart-modal hidden">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>购物车</h2>
+                <button id="close-cart" class="close-btn">×</button>
+            </div>
+            <div id="cart-items" class="cart-items">
+            </div>
+            <div class="cart-footer">
+                <div class="total-price">
+                    <span>总计：</span>
+                    <span id="total-price">¥0.00</span>
+                </div>
+                <button id="checkout-btn" class="checkout-btn">结算</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="main.js"></script>
+</body>
+</html>
